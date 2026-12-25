@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Claude dịch</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#0002, #fff3); --accent: #c15f3c }
+  body { width: 340px; margin: 0; padding: 14px; font: 14px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif;
+    background: light-dark(#fff, #2a2927); color: light-dark(#1f1e1c, #f3f1ec) }
+  textarea { width: 100%; box-sizing: border-box; min-height: 84px; resize: vertical; font: inherit; padding: 8px 10px;
+    border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit }
+  button { font: inherit; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; cursor: pointer }
+  button:hover { border-color: var(--accent) }
+  #go { background: #b05232; border-color: #b05232; color: #fff }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+  .row { display: flex; gap: 8px; margin-top: 8px }
+  .row button { flex: 1 }
+  #out { white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0 0; max-height: 220px; overflow: auto }
+  #out:empty { display: none }
+  .err { color: light-dark(#b3261e, #ff9a8f) }
+  form { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center }
+  select { font: inherit; font-size: 13px; padding: 3px 6px; max-width: 170px }
+  #status { font-size: 12px; margin: 12px 0 0; opacity: .8 }
+</style>
+<textarea id="text" aria-label="Văn bản cần dịch" placeholder="Nhập hoặc dán văn bản (⌘ Enter để dịch)" autofocus></textarea>
+<div class="row"><button id="go">Dịch</button></div>
+<p id="out" aria-live="polite"></p>
+<div class="row">
+  <button id="page">Dịch trang này</button>
+  <button id="region">Dịch vùng màn hình</button>
+</div>
+<form>
+  <label for="target">Ngôn ngữ đích</label><select id="target"></select>
+  <label for="textModel">Model dịch đoạn chọn</label><select id="textModel"></select>
+  <label for="pageModel">Model dịch cả trang</label><select id="pageModel"></select>
+  <label for="imageModel">Model dịch ảnh</label><select id="imageModel"></select>
+  <label for="view">Kiểu hiển thị</label><select id="view"><option value="replace">Chỉ bản dịch</option><option value="both">Song song gốc và dịch</option></select>
+  <label for="showButton">Hiện nút Dịch khi bôi đen</label><input id="showButton" type="checkbox">
+</form>
+<p id="status" role="status">Đang kiểm tra Claude…</p>
+<script src="langs.js"></script>
+<script src="popup.js"></script>
+</html>

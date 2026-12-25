@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Claude dịch",
+  "version": "1.3.0",
+  "description": "Dịch đoạn chọn, cả trang và chữ trong ảnh bằng Claude Code trên máy bạn.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4Ds4t1q9TcpzY7PE864+hs10j0FtP1Fwg5AwqA/lldcW0gWCGWDFz2TEquFhNl/9UKK5ppVAHJCEhRijvX7BIGqGd0vAm//gG4VfY+4xPTE6UG3sZHbCQY1q1INDA3omObLlxJ4Y0WxpmhfdX5Iu9rZ01PAs3EM5iCtU7obAmmYzwpwo80tHbTR091LDzX0UmDph1DmkxHLxX/t/TYMDpWBNb80ERwZbvGk0HU7tE9aVoMk6jh3LerjIwyPAABHBKjxDNKFeKrlQe5/prp15yO+yifw7CkbHs4t7VAEcZ2/7axZqra2pv0pmdvTCLHG72Z/hEAsg4y9eoeySsrTBIQIDAQAB",
+  "minimum_chrome_version": "123",
+  "permissions": ["nativeMessaging", "contextMenus", "storage", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["langs.js", "content.js"], "all_frames": true, "run_at": "document_idle" }],
+  "action": { "default_popup": "popup.html", "default_title": "Claude dịch" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "selection": { "suggested_key": { "default": "Alt+T" }, "description": "Dịch đoạn đã chọn" },
+    "page": { "suggested_key": { "default": "Alt+A" }, "description": "Dịch cả trang / hiện bản gốc" },
+    "region": { "suggested_key": { "default": "Alt+S" }, "description": "Dịch vùng màn hình" }
+  }
+}
